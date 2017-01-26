@@ -19,3 +19,22 @@ private void onClickOnTab(String tabName) {
 }
 
 ```
+
+## Migrate to Support Fragments ##
+
+Tab Stacker uses **Support Fragments**. It is recommended to always use Support Fragments as they are compatible with older devices, and the last bugs are fixed for all devices.
+
+If your project does not use the Support Fragments, the first thing to do is to add the dependency in your app build.gradle file. If you already include appcompat-v4 library you don't need this.
+
+```xml
+dependencies {
+    compile 'com.android.support:support-fragment:25.1.0'
+}
+```
+
+Then your Activity must inherit from FragmentActivity
+
+```java
+import android.support.v4.app.FragmentActivity;
+```
+Replace any getFragmentManager() in your activities with get**Support**FragmentManager()
